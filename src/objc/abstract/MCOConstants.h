@@ -242,6 +242,24 @@ typedef NS_ENUM(NSInteger, MCOIMAPSearchKind) {
     MCOIMAPSearchKindNot,
 };
 
+/** Sort criteria for IMAP SORT (RFC 5256).*/
+typedef NS_ENUM(NSInteger, MCOIMAPSortKind) {
+    /** Sort by internal arrival date and time of the message.*/
+    MCOIMAPSortKindArrival = 0,
+    /** Sort by addr-mailbox of the first Cc address.*/
+    MCOIMAPSortKindCc,
+    /** Sort by sent date and time (Date header).*/
+    MCOIMAPSortKindDate,
+    /** Sort by addr-mailbox of the first From address.*/
+    MCOIMAPSortKindFrom,
+    /** Sort by message size in octets.*/
+    MCOIMAPSortKindSize,
+    /** Sort by base subject text.*/
+    MCOIMAPSortKindSubject,
+    /** Sort by addr-mailbox of the first To address.*/
+    MCOIMAPSortKindTo,
+};
+
 /** Keys for the namespace dictionary.*/
 #define MCOIMAPNamespacePersonal @"IMAPNamespacePersonal"
 #define MCOIMAPNamespaceOther @"IMAPNamespaceOther"

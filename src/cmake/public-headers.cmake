@@ -98,6 +98,7 @@ async/imap/MCIMAPFolderInfo.h
 async/imap/MCIMAPFolderInfoOperation.h
 async/imap/MCIMAPFolderStatusOperation.h
 async/imap/MCIMAPSearchOperation.h
+async/imap/MCIMAPSortOperation.h
 async/imap/MCIMAPFetchNamespaceOperation.h
 async/imap/MCIMAPIdentityOperation.h
 async/imap/MCIMAPCapabilityOperation.h
@@ -173,6 +174,7 @@ objc/imap/MCOIMAPFetchContentOperation.h
 objc/imap/MCOIMAPFetchContentToFileOperation.h
 objc/imap/MCOIMAPFetchParsedContentOperation.h
 objc/imap/MCOIMAPSearchOperation.h
+objc/imap/MCOIMAPSortOperation.h
 objc/imap/MCOIMAPIdleOperation.h
 objc/imap/MCOIMAPFetchNamespaceOperation.h
 objc/imap/MCOIMAPIdentityOperation.h

@@ -42,6 +42,7 @@ set(objc_imap_files
   objc/imap/MCOIMAPQuotaOperation.mm
   objc/imap/MCOIMAPSearchExpression.mm
   objc/imap/MCOIMAPSearchOperation.mm
+  objc/imap/MCOIMAPSortOperation.mm
   objc/imap/MCOIMAPNoopOperation.mm
   objc/imap/MCOIMAPCustomCommandOperation.mm
   objc/imap/MCOIMAPCheckAccountOperation.mm

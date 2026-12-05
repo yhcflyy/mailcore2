@@ -155,6 +155,7 @@ namespace mailcore {
         
         virtual IndexSet * search(String * folder, IMAPSearchKind kind, String * searchString, ErrorCode * pError);
         virtual IndexSet * search(String * folder, IMAPSearchExpression * expression, ErrorCode * pError);
+        virtual Array * /* Value (unsigned int) */ sort(String * folder, IMAPSortKind kind, bool reverse, IMAPSearchExpression * expression, ErrorCode * pError);
         virtual void getQuota(uint32_t *usage, uint32_t *limit, ErrorCode * pError);
         
         virtual bool setupIdle();

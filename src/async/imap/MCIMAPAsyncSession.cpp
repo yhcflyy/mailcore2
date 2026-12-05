@@ -34,6 +34,7 @@
 #include "MCIMAPStoreFlagsOperation.h"
 #include "MCIMAPStoreLabelsOperation.h"
 #include "MCIMAPSearchOperation.h"
+#include "MCIMAPSortOperation.h"
 #include "MCIMAPConnectOperation.h"
 #include "MCIMAPCheckAccountOperation.h"
 #include "MCIMAPFetchNamespaceOperation.h"
@@ -731,6 +732,18 @@ IMAPSearchOperation * IMAPAsyncSession::searchOperation(String * folder, IMAPSea
     IMAPSearchOperation * op = new IMAPSearchOperation();
     op->setMainSession(this);
     op->setFolder(folder);
+    op->setSearchExpression(expression);
+    op->autorelease();
+    return op;
+}
+
+IMAPSortOperation * IMAPAsyncSession::sortOperation(String * folder, IMAPSortKind kind, bool reverse, IMAPSearchExpression * expression)
+{
+    IMAPSortOperation * op = new IMAPSortOperation();
+    op->setMainSession(this);
+    op->setFolder(folder);
+    op->setSortKind(kind);
+    op->setReverse(reverse);
     op->setSearchExpression(expression);
     op->autorelease();
     return op;

@@ -605,6 +605,29 @@ MCO_OBJC_SYNTHESIZE_SCALAR(dispatch_queue_t, dispatch_queue_t, setDispatchQueue,
     return MCO_TO_OBJC_OP(coreOp);
 }
 
+- (MCOIMAPSortOperation *) sortOperationWithFolder:(NSString *)folder
+                                          sortKind:(MCOIMAPSortKind)sortKind
+                                           reverse:(BOOL)reverse
+{
+    IMAPSortOperation * coreOp = MCO_NATIVE_INSTANCE->sortOperation([folder mco_mcString],
+                                                                    (IMAPSortKind) sortKind,
+                                                                    reverse ? true : false,
+                                                                    NULL);
+    return MCO_TO_OBJC_OP(coreOp);
+}
+
+- (MCOIMAPSortOperation *) sortOperationWithFolder:(NSString *)folder
+                                          sortKind:(MCOIMAPSortKind)sortKind
+                                           reverse:(BOOL)reverse
+                                        expression:(MCOIMAPSearchExpression *)expression
+{
+    IMAPSortOperation * coreOp = MCO_NATIVE_INSTANCE->sortOperation([folder mco_mcString],
+                                                                    (IMAPSortKind) sortKind,
+                                                                    reverse ? true : false,
+                                                                    MCO_FROM_OBJC(IMAPSearchExpression, expression));
+    return MCO_TO_OBJC_OP(coreOp);
+}
+
 - (MCOIMAPIdleOperation *) idleOperationWithFolder:(NSString *)folder
                                       lastKnownUID:(uint32_t)lastKnownUID
 {

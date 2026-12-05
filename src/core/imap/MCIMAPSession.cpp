@@ -3536,6 +3536,94 @@ IndexSet * IMAPSession::search(String * folder, IMAPSearchExpression * expressio
     return result;
 }
 
+static int libetpanSortKeyType(IMAPSortKind kind)
+{
+    switch (kind) {
+        case IMAPSortKindArrival:
+            return MAILIMAP_SORT_KEY_ARRIVAL;
+        case IMAPSortKindCc:
+            return MAILIMAP_SORT_KEY_CC;
+        case IMAPSortKindDate:
+            return MAILIMAP_SORT_KEY_DATE;
+        case IMAPSortKindFrom:
+            return MAILIMAP_SORT_KEY_FROM;
+        case IMAPSortKindSize:
+            return MAILIMAP_SORT_KEY_SIZE;
+        case IMAPSortKindSubject:
+            return MAILIMAP_SORT_KEY_SUBJECT;
+        case IMAPSortKindTo:
+            return MAILIMAP_SORT_KEY_TO;
+        default:
+            return MAILIMAP_SORT_KEY_DATE;
+    }
+}
+
+Array * IMAPSession::sort(String * folder, IMAPSortKind kind, bool reverse, IMAPSearchExpression * expression, ErrorCode * pError)
+{
+    selectIfNeeded(folder, pError);
+    if (* pError != ErrorNone)
+        return NULL;
+
+    struct mailimap_sort_key * sort_key = mailimap_sort_key_new(libetpanSortKeyType(kind), reverse ? 1 : 0, NULL);
+    struct mailimap_search_key * search_key = NULL;
+    if (expression != NULL) {
+        search_key = searchKeyFromSearchExpression(expression);
+    }
+    else {
+        search_key = mailimap_search_key_new_all();
+    }
+
+    // RFC 5256 requires a charset argument; US-ASCII has the broadest server compatibility when using ALL.
+    const char * charset = (expression != NULL) ? "UTF-8" : "US-ASCII";
+    clist * result_list = NULL;
+    int r = mailimap_uid_sort(mImap, charset, sort_key, search_key, &result_list);
+    if (expression != NULL && r != MAILIMAP_NO_ERROR && r != MAILIMAP_ERROR_STREAM && r != MAILIMAP_ERROR_PARSE && mImap->imap_response != NULL && strstr(mImap->imap_response, "BADCHARSET") != NULL) {
+        if (result_list != NULL) {
+            mailimap_sort_result_free(result_list);
+            result_list = NULL;
+        }
+        r = mailimap_uid_sort(mImap, "US-ASCII", sort_key, search_key, &result_list);
+    }
+    mailimap_sort_key_free(sort_key);
+    mailimap_search_key_free(search_key);
+
+    MCLog("sort result code : %i", r);
+    if (r == MAILIMAP_ERROR_STREAM) {
+        if (result_list != NULL) {
+            mailimap_sort_result_free(result_list);
+        }
+        mShouldDisconnect = true;
+        * pError = ErrorConnection;
+        return NULL;
+    }
+    else if (r == MAILIMAP_ERROR_PARSE) {
+        if (result_list != NULL) {
+            mailimap_sort_result_free(result_list);
+        }
+        mShouldDisconnect = true;
+        * pError = ErrorParse;
+        return NULL;
+    }
+    else if (hasError(r)) {
+        if (result_list != NULL) {
+            mailimap_sort_result_free(result_list);
+        }
+        * pError = ErrorFetch;
+        return NULL;
+    }
+
+    Array * result = Array::array();
+    if (result_list != NULL) {
+        for (clistiter * cur = clist_begin(result_list); cur != NULL; cur = clist_next(cur)) {
+            uint32_t * uid = (uint32_t *) clist_content(cur);
+            result->addObject(Value::valueWithUnsignedIntValue(* uid));
+        }
+        mailimap_sort_result_free(result_list);
+    }
+    * pError = ErrorNone;
+    return result;
+}
+
 void IMAPSession::getQuota(uint32_t *usage, uint32_t *limit, ErrorCode * pError)
 {
     mailimap_quota_complete_data *quota_data;
@@ -4248,6 +4336,9 @@ void IMAPSession::capabilitySetWithSessionState(IndexSet * capabilities)
     }
     if (mailimap_has_enable(mImap)) {
         capabilities->addIndex(IMAPCapabilityEnable);
+    }
+    if (mailimap_has_sort(mImap)) {
+        capabilities->addIndex(IMAPCapabilitySort);
     }
     applyCapabilities(capabilities);
 }

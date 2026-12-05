@@ -27,6 +27,7 @@
 @class MCOIMAPFetchContentToFileOperation;
 @class MCOIMAPFetchParsedContentOperation;
 @class MCOIMAPSearchOperation;
+@class MCOIMAPSortOperation;
 @class MCOIMAPIdleOperation;
 @class MCOIMAPFetchNamespaceOperation;
 @class MCOIMAPSearchExpression;
@@ -1001,6 +1002,30 @@ vanishedMessages will be set only for servers that support QRESYNC. See [RFC5162
 */
 - (MCOIMAPSearchOperation *) searchExpressionOperationWithFolder:(NSString *)folder
                                                       expression:(MCOIMAPSearchExpression *)expression;
+
+/**
+ Returns an operation to sort all messages in a folder using IMAP UID SORT (RFC 5256).
+ Server must advertise MCOIMAPCapabilitySort.
+
+     MCOIMAPSortOperation * op = [session sortOperationWithFolder:@"INBOX"
+                                                         sortKind:MCOIMAPSortKindDate
+                                                          reverse:YES];
+     [op start:^(NSError * __nullable error, NSArray<NSNumber *> * __nullable sortedUIDs) {
+          ...
+     }];
+*/
+- (MCOIMAPSortOperation *) sortOperationWithFolder:(NSString *)folder
+                                          sortKind:(MCOIMAPSortKind)sortKind
+                                           reverse:(BOOL)reverse;
+
+/**
+ Returns an operation to sort matching messages in a folder using IMAP UID SORT (RFC 5256).
+ Pass nil for expression to sort all messages in the folder.
+*/
+- (MCOIMAPSortOperation *) sortOperationWithFolder:(NSString *)folder
+                                          sortKind:(MCOIMAPSortKind)sortKind
+                                           reverse:(BOOL)reverse
+                                        expression:(MCOIMAPSearchExpression * __nullable)expression;
 
 /** @name Rendering Operations */
 

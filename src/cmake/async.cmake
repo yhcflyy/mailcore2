@@ -30,6 +30,7 @@ set(async_imap_files
   async/imap/MCIMAPQuotaOperation.cpp
   async/imap/MCIMAPRenameFolderOperation.cpp
   async/imap/MCIMAPSearchOperation.cpp
+  async/imap/MCIMAPSortOperation.cpp
   async/imap/MCIMAPStoreFlagsOperation.cpp
   async/imap/MCIMAPStoreLabelsOperation.cpp
   async/imap/MCIMAPSubscribeFolderOperation.cpp

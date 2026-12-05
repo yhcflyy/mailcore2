@@ -31,6 +31,7 @@ namespace mailcore {
     class IMAPFolderStatusOperation;
     class IMAPNamespace;
     class IMAPSearchOperation;
+    class IMAPSortOperation;
     class IMAPSearchExpression;
     class IMAPFetchNamespaceOperation;
     class IMAPIdentityOperation;
@@ -165,6 +166,7 @@ namespace mailcore {
         
         virtual IMAPSearchOperation * searchOperation(String * folder, IMAPSearchKind kind, String * searchString);
         virtual IMAPSearchOperation * searchOperation(String * folder, IMAPSearchExpression * expression);
+        virtual IMAPSortOperation * sortOperation(String * folder, IMAPSortKind kind, bool reverse, IMAPSearchExpression * expression = NULL);
         
         virtual IMAPIdleOperation * idleOperation(String * folder, uint32_t lastKnownUID);
         

@@ -90,6 +90,16 @@ namespace mailcore {
         IMAPStoreFlagsRequestKindRemove,
         IMAPStoreFlagsRequestKindSet,
     };
+
+    enum IMAPSortKind {
+        IMAPSortKindArrival = 0,
+        IMAPSortKindCc,
+        IMAPSortKindDate,
+        IMAPSortKindFrom,
+        IMAPSortKindSize,
+        IMAPSortKindSubject,
+        IMAPSortKindTo,
+    };
     
     enum IMAPWorkaround {
         IMAPWorkaroundGmail = 1 << 0,

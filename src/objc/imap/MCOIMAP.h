@@ -44,5 +44,6 @@
 #import <MailCore/MCOIMAPSearchExpression.h>
 #import <MailCore/MCOIMAPMessageRenderingOperation.h>
 #import <MailCore/MCOIMAPCustomCommandOperation.h>
+#import <MailCore/MCOIMAPSortOperation.h>
 
 #endif

@@ -35,7 +35,7 @@ xcodebuild -project mailcore2.xcodeproj \
   -configuration Release \
   -sdk "iphoneos$SDK_IOS_VERSION" \
   ARCHS=arm64 \
-  IPHONEOS_DEPLOYMENT_TARGET=12.0 \
+  IPHONEOS_DEPLOYMENT_TARGET=15.0 \
   SYMROOT="$BUILD_SYMROOT" \
   OBJROOT="$BUILD_SYMROOT/obj/iphoneos" \
   BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
@@ -48,7 +48,7 @@ xcodebuild -project mailcore2.xcodeproj \
   -configuration Release \
   -sdk "iphonesimulator$SDK_IOS_VERSION" \
   ARCHS="arm64 x86_64" \
-  IPHONEOS_DEPLOYMENT_TARGET=12.0 \
+  IPHONEOS_DEPLOYMENT_TARGET=15.0 \
   SYMROOT="$BUILD_SYMROOT" \
   OBJROOT="$BUILD_SYMROOT/obj/iphonesimulator" \
   BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
